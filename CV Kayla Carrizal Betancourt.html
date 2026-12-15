@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kayla Alejandra Carrizal Betancourt · CV</title>
+<meta name="claude:search" content="Currículum web interactivo de Kayla Alejandra Carrizal Betancourt, estudiante de Ingeniería en Administración de Sistemas en la UANL. Muestra perfil, educación, experiencia, idiomas y habilidades técnicas con animaciones al hacer scroll. Otros nombres: CV, resume, portafolio.">
+<style>
+  :root {
+    --bg: #f5f3ee;
+    --card: #fdfcf9;
+    --ink: #1f2d3d;
+    --muted: #5b6675;
+    --accent: #e0532b;
+    --teal: #1d7f7a;
+    --line: #1f2d3d;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(rgba(31,45,61,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(31,45,61,.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink);
+    font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+    line-height: 1.55;
+    padding: env(safe-area-inset-top, 0px) 20px env(safe-area-inset-bottom, 0px);
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 0 48px; }
+  .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .04em; }
+
+  /* ---------- Animaciones base ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal-left { opacity: 0; transform: translateX(-36px); transition: opacity .8s, transform .8s; transition-delay: var(--d,0ms); }
+  .reveal-left.in { opacity: 1; transform: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    animation: fadeIn 1s ease both;
+  }
+  .hero-main { padding: 40px 40px 36px; border-right: 2px solid var(--line); }
+  .hero-kicker { color: var(--teal); }
+  .hero h1 {
+    font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 900;
+    font-size: clamp(34px, 6vw, 62px);
+    line-height: .98;
+    letter-spacing: -.01em;
+    margin: 14px 0 18px;
+    text-transform: uppercase;
+  }
+  .hero h1 span { display: block; overflow: hidden; }
+  .hero h1 span i {
+    display: inline-block; font-style: normal;
+    transform: translateY(105%);
+    animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero h1 span:nth-child(2) i { animation-delay: .12s; }
+  .hero h1 span:nth-child(3) i { animation-delay: .24s; }
+  .hero-sub { color: var(--muted); letter-spacing: .14em; font-size: 14px; font-weight: 700; text-transform: uppercase; }
+  .hero-side { display: grid; grid-template-rows: repeat(3, 1fr); }
+  .hero-side div { padding: 22px 24px; border-bottom: 1px solid var(--line); }
+  .hero-side div:last-child { border-bottom: none; }
+  .hero-side small { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .hero-side b { font-size: 15px; }
+
+  /* ---------- Secciones ---------- */
+  .layout { display: grid; grid-template-columns: 330px 1fr; gap: 36px; margin-top: 40px; }
+  .col-left .stack { display: grid; gap: 22px; }
+  .box {
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    padding: 22px 22px 20px;
+  }
+  .box.accent { border-color: var(--accent); border-width: 2px; }
+  .head { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; margin-bottom: 16px; }
+  .dot { width: 16px; height: 16px; border: 2px solid var(--accent); border-radius: 50%; flex: none; }
+  .dot.pulse { animation: pulse 2.4s ease-in-out infinite; }
+
+  .contact-row { display: grid; grid-template-columns: 78px 1fr; gap: 8px; padding: 9px 0; font-size: 14.5px; border-bottom: 1px dashed #d7d3ca; }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-row .mono { color: var(--teal); text-transform: uppercase; }
+
+  .edu-item { padding: 6px 0 14px; }
+  .edu-item + .edu-item { border-top: 1px dashed #bdb7aa; padding-top: 16px; }
+  .edu-item .when { color: var(--accent); font-size: 12px; }
+  .edu-item h3 { font-size: 15px; margin: 4px 0 2px; }
+  .edu-item p { color: var(--muted); font-size: 14px; }
+
+  .lang-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #e3dfd6; font-size: 15px; }
+  .lang-row:last-child { border-bottom: none; }
+  .lang-row em { font-style: normal; font-size: 11px; font-family: ui-monospace, Menlo, monospace; letter-spacing: .06em; color: var(--teal); }
+  .lang-row .bar { position: relative; width: 70px; height: 4px; background: #e3dfd6; margin-left: 12px; }
+  .lang-row .bar::after { content: ""; position: absolute; inset: 0; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+  .box.in .lang-row .bar::after { transform: scaleX(var(--w)); }
+  .lang-row .right { display: flex; align-items: center; }
+
+  .about p { font-size: 16.5px; color: #34404e; }
+
+  /* ---------- Timeline ---------- */
+  .timeline { position: relative; padding-left: 56px; margin-top: 8px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 13px; top: 8px; bottom: 8px; width: 2px; background: var(--line);
+    transform: scaleY(0); transform-origin: top; transition: transform 1.6s cubic-bezier(.3,.6,.2,1);
+  }
+  .timeline.in::before { transform: scaleY(1); }
+  .job { position: relative; padding-bottom: 38px; }
+  .job:last-child { padding-bottom: 0; }
+  .job .node {
+    position: absolute; left: -56px; top: 2px; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--accent);
+    transform: scale(0); transition: transform .6s cubic-bezier(.2,1.4,.4,1);
+    transition-delay: var(--d, 0ms);
+  }
+  .job.in .node { transform: scale(1); }
+  .job .when { color: var(--teal); font-size: 13px; }
+  .job h3 { font-size: 20px; margin: 4px 0 10px; }
+  .job ul { list-style: none; display: grid; gap: 8px; }
+  .job li { position: relative; padding-left: 26px; color: var(--muted); font-size: 15.5px; }
+  .job li::before { content: ""; position: absolute; left: 0; top: .72em; width: 12px; height: 2px; background: var(--ink); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag {
+    font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; letter-spacing: .05em;
+    border: 1px solid var(--ink); padding: 4px 9px; background: var(--card);
+  }
+  .job .tags .tag { opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; transition-delay: var(--d, 0ms); }
+  .job.in .tags .tag { opacity: 1; transform: none; }
+  .job li { opacity: 0; transform: translateX(-14px); transition: opacity .6s, transform .6s; transition-delay: var(--d, 0ms); }
+  .job.in li { opacity: 1; transform: none; }
+
+  /* ---------- Habilidades ---------- */
+  .skills-title { margin: 56px 0 18px; }
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .skill-card .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }
+  .skill-card h3 { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; }
+  .skill-card .top .mono { color: var(--muted); }
+  .skill-card.accent .top { border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid #9ea5ae; background: #fff; padding: 7px 12px; font-size: 14px;
+    opacity: 0; transform: translateY(14px) scale(.96);
+    transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--cd, 0ms);
+  }
+  .skill-card.in .chip { opacity: 1; transform: none; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); transition-delay: 0ms; }
+
+  footer {
+    margin-top: 56px; border-top: 2px solid var(--line); padding-top: 14px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted);
+  }
+
+  /* ---------- Keyframes ---------- */
+  @keyframes rise { to { transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(224,83,43,.4); } 50% { box-shadow: 0 0 0 8px rgba(224,83,43,0); } }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-main { border-right: none; border-bottom: 2px solid var(--line); }
+  }
+  @media (max-width: 600px) {
+    .skills { grid-template-columns: 1fr; }
+    .hero-main { padding: 28px 22px; }
+    .timeline { padding-left: 44px; }
+    .job .node { left: -44px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .reveal-left, .job li, .job .tags .tag, .chip, .job .node, .timeline::before, .lang-row .bar::after {
+      opacity: 1 !important; transform: none !important;
+    }
+    .timeline::before { transform: none !important; }
+    .lang-row .bar::after { transform: scaleX(var(--w)) !important; }
+    .hero h1 span i { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-main">
+      <div class="mono hero-kicker">Perfil profesional · Plano 01</div>
+      <h1>
+        <span><i>Kayla Alejandra</i></span>
+        <span><i>Carrizal</i></span>
+        <span><i>Betancourt</i></span>
+      </h1>
+      <div class="hero-sub">Ingeniera en Administración de Sistemas</div>
+    </div>
+    <div class="hero-side">
+      <div class="reveal" style="--d:200ms"><small>Ubicación</small><b>Monterrey, Nuevo León</b></div>
+      <div class="reveal" style="--d:350ms"><small>Estado</small><b>Cursando 7.º semestre</b></div>
+      <div class="reveal" style="--d:500ms"><small>Enfoque</small><b>Bases de datos · Software</b></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="col-left">
+      <div class="stack">
+
+        <section class="box reveal-left">
+          <div class="head"><span class="dot"></span>Contacto</div>
+          <div class="contact-row"><span class="mono">Correo</span><span>akayla1238@gmail.com</span></div>
+          <div class="contact-row"><span class="mono">LinkedIn</span><span>Perfil disponible a solicitud</span></div>
+          <div class="contact-row"><span class="mono">Ubic.</span><span>Monterrey, Nuevo León</span></div>
+        </section>
+
+        <section class="box reveal-left" style="--d:150ms">
+          <div class="head"><span class="dot"></span>Educación</div>
+          <div class="edu-item">
+            <div class="mono when">2022 – Actual</div>
+            <h3>Licenciatura en Ingeniería en Administración de Sistemas</h3>
+            <p>Universidad Autónoma de Nuevo León · FIME</p>
+          </div>
+          <div class="edu-item">
+            <div class="mono when">2020 – 2022</div>
+            <h3>Preparatoria No. 22 Linda Vista</h3>
+            <p>Universidad Autónoma de Nuevo León</p>
+          </div>
+        </section>
+
+        <section class="box reveal-left" style="--d:300ms">
+          <div class="head"><span class="dot"></span>Idiomas</div>
+          <div class="lang-row" style="--d:200ms; --w:1"><span>Español</span><span class="right"><em>NATIVO</em><span class="bar"></span></span></div>
+          <div class="lang-row" style="--d:350ms; --w:.6"><span>Francés</span><span class="right"><em>INTERMEDIO</em><span class="bar"></span></span></div>
+          <div class="lang-row" style="--d:500ms; --w:.3"><span>Inglés</span><span class="right"><em>BÁSICO</em><span class="bar"></span></span></div>
+        </section>
+
+      </div>
+    </aside>
+
+    <main>
+      <section class="about reveal">
+        <div class="head"><span class="dot pulse"></span>Sobre mí</div>
+        <p>Soy estudiante de Ingeniería en Administración de Sistemas en la Facultad de Ingeniería Mecánica y Eléctrica de la UANL. Me interesa diseñar sistemas que resuelvan problemas reales: bases de datos, desarrollo de software, análisis de datos y gestión de proyectos. Disfruto los proyectos colaborativos, sumar certificaciones que complementen mi formación y enfrentar retos en entornos nuevos mientras sigo creciendo en mi carrera profesional.</p>
+      </section>
+
+      <section style="margin-top:44px">
+        <div class="head reveal"><span class="dot"></span>Experiencia</div>
+        <div class="timeline" id="timeline">
+
+          <article class="job">
+            <span class="node" style="--d:150ms"></span>
+            <div class="mono when">2017 – 2019</div>
+            <h3>Base de datos para una empresa</h3>
+            <ul>
+              <li style="--d:200ms">Diseñé una base de datos para dar soporte a usuarios y registrar resultados de compras, con gráficas generadas en MySQL.</li>
+              <li style="--d:340ms">Implementé la exportación de archivos en formato Excel y PDF.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag" style="--d:480ms">MYSQL</span>
+              <span class="tag" style="--d:540ms">EXCEL</span>
+              <span class="tag" style="--d:600ms">PDF</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <span class="node" style="--d:150ms"></span>
+            <div class="mono when">2019 – 2020</div>
+            <h3>Página web para un emprendimiento</h3>
+            <ul>
+              <li style="--d:200ms">Diseñé la página web para mostrar el catálogo de venta del negocio.</li>
+              <li style="--d:340ms">Agregué una base de datos que guarda los mensajes que llegan desde la página, para saber quién escribió cada uno.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag" style="--d:480ms">HTML</span>
+              <span class="tag" style="--d:540ms">CSS</span>
+              <span class="tag" style="--d:600ms">BASE DE DATOS</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <span class="node" style="--d:150ms"></span>
+            <div class="mono when">2022 – 2023</div>
+            <h3>Mantenimiento de una base de datos en Access</h3>
+            <ul>
+              <li style="--d:200ms">Actualicé una base de datos que llevaba mucho tiempo sin mantenimiento y le di seguimiento para evitar fallas.</li>
+              <li style="--d:340ms">Supervisé la base de datos de Access durante el día y la noche.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag" style="--d:480ms">ACCESS</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="skills-title reveal"><div class="head"><span class="dot"></span>Habilidades técnicas</div></section>
+
+  <section class="skills">
+    <div class="box skill-card accent reveal">
+      <div class="top"><h3>Datos</h3><span class="mono">Núcleo</span></div>
+      <div class="chips">
+        <span class="chip" style="--cd:100ms">MySQL</span>
+        <span class="chip" style="--cd:160ms">Access</span>
+        <span class="chip" style="--cd:220ms">Base de datos</span>
+        <span class="chip" style="--cd:280ms">Análisis de datos</span>
+      </div>
+    </div>
+
+    <div class="box skill-card reveal" style="--d:120ms">
+      <div class="top"><h3>Desarrollo</h3><span class="mono">Software</span></div>
+      <div class="chips">
+        <span class="chip" style="--cd:100ms">Python</span>
+        <span class="chip" style="--cd:160ms">Java</span>
+        <span class="chip" style="--cd:220ms">PHP</span>
+        <span class="chip" style="--cd:280ms">HTML</span>
+        <span class="chip" style="--cd:340ms">CSS</span>
+        <span class="chip" style="--cd:400ms">Desarrollo de software</span>
+      </div>
+    </div>
+
+    <div class="box skill-card reveal">
+      <div class="top"><h3>Ofimática</h3><span class="mono">Gestión</span></div>
+      <div class="chips">
+        <span class="chip" style="--cd:100ms">Word</span>
+        <span class="chip" style="--cd:160ms">Excel</span>
+        <span class="chip" style="--cd:220ms">Power BI</span>
+        <span class="chip" style="--cd:280ms">Access</span>
+      </div>
+    </div>
+
+    <div class="box skill-card reveal" style="--d:120ms">
+      <div class="top"><h3>Diseño y modelado</h3><span class="mono">Ingeniería</span></div>
+      <div class="chips">
+        <span class="chip" style="--cd:100ms">AutoCAD</span>
+        <span class="chip" style="--cd:160ms">SolidWorks</span>
+        <span class="chip" style="--cd:220ms">Illustrator</span>
+        <span class="chip" style="--cd:280ms">Animate</span>
+        <span class="chip" style="--cd:340ms">Gestión de proyectos</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mono">
+    <span>Kayla Alejandra Carrizal Betancourt</span>
+    <span>Ingeniería en Administración de Sistemas · UANL</span>
+  </footer>
+</div>
+
+<script>
+  // Revela elementos al entrar en pantalla
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .box, .job, .timeline, .skill-card').forEach((el) => io.observe(el));
+
+  // Efecto de parallax suave en el encabezado al bajar
+  const hero = document.querySelector('.hero');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, 400);
+        hero.style.transform = `translateY(${y * 0.05}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+</script>
+</body>
+</html>
